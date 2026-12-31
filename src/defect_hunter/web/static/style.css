@@ -105,6 +105,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--fg); outlin
 .slide input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; overflow: hidden; background: none; cursor: pointer; }
 .slide input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 60px; background: var(--fg); border: 1px solid var(--fg); border-radius: 4px; box-shadow: inset 0 0 0 2px #fff; view-timeline: --thumb inline; }
 .slide input::-moz-range-thumb { width: 16px; height: 60px; background: var(--fg); border: 2px solid #fff; border-radius: 4px; box-shadow: 0 0 0 1px var(--fg); }
+.slide input::-moz-range-progress { height: 6px; background: var(--fg); }   /* Firefox はくさびが追従しないので、細い線で塗る */
 
 /* 定規と画像 */
 .stage { grid-area: stage; display: grid; grid-template: var(--ruler) minmax(0, 1fr) / var(--ruler) minmax(0, 1fr); min-width: 0; min-height: 0; }
@@ -191,4 +192,10 @@ td { font-variant-numeric: tabular-nums; }
 
   body:has(#screen-question:not([hidden])) main { flex: none; }
   body:has(#screen-question:not([hidden])) footer { justify-content: flex-start; text-align: left; border: 0; min-height: 0; padding: 6px 12px; font-size: 12px; line-height: 1.35; }
+}
+
+/* ごく狭い画面: ヘッダーの右側を次の行に送る */
+@media (max-width: 359px) {
+  .topbar { height: auto; min-height: 48px; flex-wrap: wrap; row-gap: 0; }
+  .top-right { margin-left: auto; }
 }
