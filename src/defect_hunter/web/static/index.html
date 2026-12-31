@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <title>欠陥ハンター (人間 vs AI)</title>
 <link rel="stylesheet" href="/static/style.css">
 </head>
@@ -40,24 +40,39 @@
     <button id="btn-start" class="primary big" data-i18n="btn_start"></button>
   </section>
 
-  <!-- 出題 -->
-  <section id="screen-question" class="card" hidden>
-    <div class="status">
+  <!-- 出題: 定規のある作業面の中央に画像、左に道具、右に情報 -->
+  <section id="screen-question" class="editor" hidden>
+    <div class="info">
       <span id="q-progress"></span>
       <div class="bar"><div id="q-bar"></div></div>
+      <div class="vs"><span class="chip human">YOU</span><span class="vs-mark">VS</span><span class="chip ai">AI</span></div>
+      <p class="note help" data-i18n="controls_note"></p>
     </div>
-    <div class="play">
-      <div class="canvas-wrap" id="draw-wrap">
-        <canvas id="canvas-image"></canvas>
-        <canvas id="canvas-draw"></canvas>
+    <div class="stage">
+      <div class="corner"></div>
+      <div class="ruler-x"></div>
+      <div class="ruler-y"></div>
+      <div class="board">
+        <div class="canvas-wrap" id="draw-wrap">
+          <canvas id="canvas-image"></canvas>
+          <canvas id="canvas-draw"></canvas>
+        </div>
       </div>
-      <div class="controls">
-        <h3 data-i18n="controls"></h3>
-        <label class="brush"><span data-i18n="brush"></span> <input type="range" id="brush" min="1" max="8" value="3"></label>
+    </div>
+    <div class="controls">
+      <h3 data-i18n="controls"></h3>
+      <div class="brush">
+        <label for="brush" data-i18n="brush"></label>
+        <div class="slide">
+          <div class="steps"></div>
+          <div class="wedge"></div>
+          <input type="range" id="brush" min="1" max="8" value="3">
+        </div>
+      </div>
+      <div class="acts">
         <button id="btn-clear" data-i18n="btn_clear"></button>
         <button id="btn-nodefect" data-i18n="btn_nodefect"></button>
         <button id="btn-submit" class="primary" data-i18n="btn_submit"></button>
-        <p class="note" data-i18n="controls_note"></p>
       </div>
     </div>
   </section>

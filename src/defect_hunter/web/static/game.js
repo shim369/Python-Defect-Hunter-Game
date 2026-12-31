@@ -1,6 +1,5 @@
 // 欠陥ハンター フロント。素の JS + Canvas。採点・指標計算は全てサーバー (Python) 側で行う。
 "use strict";
-const SCALE = 2;          // 表示倍率 (画像は 128x320 と小さいので拡大表示する)
 const SUMMARY_EVERY = 5;  // 何問ごとに中間成績を出すか
 const $ = (id) => document.getElementById(id);
 
@@ -41,7 +40,7 @@ function show(name) {
 function loadImage(url) {
   return new Promise((ok, ng) => { const im = new Image(); im.onload = () => ok(im); im.onerror = ng; im.src = url; });
 }
-function sizeCanvas(c) { c.width = W; c.height = H; c.style.width = `${W * SCALE}px`; c.style.height = `${H * SCALE}px`; }
+function sizeCanvas(c) { c.width = W; c.height = H; }   // 表示サイズは画面の大きさに合わせて CSS で決める
 const pct = (v) => (v === null || v === undefined ? "—" : (v * 100).toFixed(1) + "%");
 
 // ---------- 描画 ----------
@@ -85,6 +84,7 @@ async function startGame() {
 function renderQuestionText() {
   $("q-progress").textContent = `Q${state.idx + 1} / ${state.questions.length}`;
   $("q-bar").style.width = `${(state.idx / state.questions.length) * 100}%`;
+  $("q-bar").parentElement.style.setProperty("--n", state.questions.length);   // 目盛りの数
 }
 async function showQuestion() {
   const q = state.questions[state.idx];
@@ -183,4 +183,5 @@ for (const b of document.querySelectorAll(".lang-switch button")) b.onclick = ()
   STR = await (await fetch("/static/i18n.json")).json();
   applyStatic();
   state.cfg = await api("/api/config"); W = state.cfg.width; H = state.cfg.height;
+  document.documentElement.style.setProperty("--ratio", W / H);   // 画像の縦横比
 })();
